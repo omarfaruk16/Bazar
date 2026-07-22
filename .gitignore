@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+# next.js
+web/.next/
+web/out/
+# env / secrets
+.env
+.env.local
+.env*.local
+# build & cache
+*.tsbuildinfo
+next-env.d.ts
+# logs
+*.log
+npm-debug.log*
+# os
+.DS_Store
+Thumbs.db
+
+# local tooling
+.claude/

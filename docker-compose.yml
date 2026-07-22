@@ -1,0 +1,42 @@
+# Plain PostgreSQL — a lighter alternative to the full Supabase stack.
+# Use this only if you prefer raw Postgres without Supabase Auth/Storage/Studio.
+# If you want the full Supabase stack (recommended), see DOCKER_SETUP.md.
+#
+# Usage:
+#   docker compose up -d
+#   docker compose down        # stop (keeps data)
+#   docker compose down -v     # stop + delete data
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: freshcart
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 5
+
+  # Uncomment to get pgAdmin web UI at http://localhost:5050
+  # pgadmin:
+  #   image: dpage/pgadmin4
+  #   restart: unless-stopped
+  #   ports:
+  #     - "5050:80"
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: admin@freshcart.local
+  #     PGADMIN_DEFAULT_PASSWORD: admin
+  #   depends_on:
+  #     - postgres
+
+volumes:
+  pgdata:

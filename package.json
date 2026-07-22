@@ -1,0 +1,17 @@
+{
+  "name": "freshcart",
+  "private": true,
+  "scripts": {
+    "install:all": "npm i --prefix web && npm i --prefix server",
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev --prefix web\" \"npm run dev --prefix server\"",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 npm run build --prefix web",
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:status": "npx supabase status",
+    "db:reset": "npx supabase db reset"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3"
+  }
+}
